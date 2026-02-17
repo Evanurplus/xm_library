@@ -1,0 +1,34 @@
+server:
+  port: 9090
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: library-reservation
+  datasource:
+    driver-class-name: dm.jdbc.driver.DmDriver
+    url: jdbc:dm://127.0.0.1:5236/library?schema=SYSDBA&zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8
+    username: SYSDBA
+    password: Liangshuan66 # Please change this
+#  data:
+#    redis:
+#      host: localhost
+#      port: 6379
+#      database: 0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    com.library.reservation: DEBUG
